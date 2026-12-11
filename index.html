@@ -11,11 +11,11 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Ольхон" />
-    <script type="module" crossorigin src="./assets/main-wPMf9sfT.js"></script>
+    <script type="module" crossorigin src="./assets/main-mOwX1ioM.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
     <link rel="modulepreload" crossorigin href="./assets/achievements-CM43WJoj.js">
     <link rel="modulepreload" crossorigin href="./assets/places-k6wk3YgV.js">
-    <link rel="stylesheet" crossorigin href="./assets/main-CbKjM9KF.css">
+    <link rel="stylesheet" crossorigin href="./assets/main-7JsmR987.css">
   </head>
   <body>
     <div id="app"></div>
@@ -63,14 +63,24 @@
 
     <div id="map">
       <button class="map-close" aria-label="Закрыть карту">×</button>
-      <label id="map-photos"><input type="checkbox" /><span class="box"></span>показывать фото</label>
-      <form id="map-words" autocomplete="off">
-        <input type="text" spellcheck="false" placeholder="три слова или название" aria-label="Три слова или название места" />
-        <button type="submit" aria-label="Найти">→</button>
-        <a class="real" target="_blank" rel="noopener" href="words.html" title="Найти три слова на Google Картах">↗</a>
-      </form>
-      <div id="map-words-msg"></div>
-      <canvas id="map-canvas"></canvas>
+      <div id="map-stage"><canvas id="map-canvas"></canvas></div>
+      <div id="map-bar">
+        <div id="map-words-msg"></div>
+        <form id="map-words" autocomplete="off">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+          <input type="text" spellcheck="false" placeholder="три слова или место" aria-label="Три слова или название места" />
+          <button type="submit" aria-label="Найти">→</button>
+          <a class="real" target="_blank" rel="noopener" href="words.html" title="Найти три слова на Google Картах">↗</a>
+        </form>
+        <div class="zoom">
+          <button id="map-zoom-out" type="button" title="Общий вид (−)" aria-label="Общий вид">−</button>
+          <button id="map-zoom-in" type="button" title="Приблизить (+)" aria-label="Приблизить">+</button>
+          <button id="map-me" type="button" title="К себе (0)">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>к себе
+          </button>
+        </div>
+        <label id="map-photos" title="Снимки из альбома на карте"><input type="checkbox" /><span class="box"></span>фото</label>
+      </div>
     </div>
 
     <div id="help">
