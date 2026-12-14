@@ -1,0 +1,1 @@
+var e=[`noLensDrops`,`cameraAlbumButton`,`tiltShift`,`photoDelete`,`photoFullscreen`,`mapV2`,`words2`],t={id:`base`,title:`База`,access:`public`,features:new Set(e),async enter(e){},exit(){},update(e){}};export{e as BASE_FEATURES,t as default};

@@ -1,1 +1,0 @@
-var e={id:`base`,title:`База`,access:`public`,features:new Set([]),async enter(e){},exit(){},update(e){}};export{e as default};
