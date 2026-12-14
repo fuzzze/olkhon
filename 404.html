@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>Внутренний Ольхон</title>
+    <meta name="robots" content="noindex" />
+    <script>
+      // Короткие ссылки (src/core/shortLink.js): olkhon.net/<код> → olkhon.net/?to=<код>.
+      // GitHub Pages отдаёт этот файл на любой несуществующий адрес; остальные — на главную.
+      var m = location.pathname.match(/^(.*\/)([0-9a-zA-Z]{6,7})\/?$/);
+      location.replace(m ? m[1] + '?to=' + m[2].toLowerCase() : '/');
+    </script>
+  </head>
+  <body></body>
+</html>
