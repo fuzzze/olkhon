@@ -1,1 +1,0 @@
-import e,{BASE_FEATURES as t}from"./base-iBldHg1B.js";import{t as n}from"./common-B09INE7N.js";var r=[],i=null,a={id:`sandbox`,title:`Песочница`,access:`code`,features:new Set([...t,...r]),async enter(t){await e.enter.call(this,t),i=n(t,`Песочница`)},exit(){e.exit.call(this),i?.(),i=null},update(t){e.update.call(this,t)}};export{r as SANDBOX_FEATURES,a as default};
