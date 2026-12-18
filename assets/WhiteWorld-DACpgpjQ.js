@@ -1,4 +1,4 @@
-import{Bt as e,J as t,Mt as n,V as r,dt as i,kt as a}from"./achievements-2hPrAUKt.js";import{h as o}from"./main-DRQE-7nG.js";var s=.2,c=100,l=null,u=new t(`#5d97cf`),d=new t(1,1,1);function f(e,t=!1){return e.onBeforeCompile=e=>{e.uniforms.uShade={value:u},e.uniforms.uLit={value:d},e.fragmentShader=`uniform vec3 uShade, uLit;
+import{Bt as e,J as t,Mt as n,V as r,dt as i,kt as a}from"./achievements-2hPrAUKt.js";import{h as o}from"./main-8kcaADwK.js";var s=.2,c=100,l=null,u=new t(`#5d97cf`),d=new t(1,1,1);function f(e,t=!1){return e.onBeforeCompile=e=>{e.uniforms.uShade={value:u},e.uniforms.uLit={value:d},e.fragmentShader=`uniform vec3 uShade, uLit;
 `+e.fragmentShader,t&&(e.fragmentShader=e.fragmentShader.replace(`#include <normal_fragment_begin>`,`#include <normal_fragment_begin>
         normal = normalize((viewMatrix * vec4((vec4(normal, 0.0) * viewMatrix).xyz * vec3(1.0, -1.0, 1.0), 0.0)).xyz);`)),e.fragmentShader=e.fragmentShader.replace(`#include <opaque_fragment>`,`{
         vec3 lightOnly = (reflectedLight.directDiffuse + reflectedLight.indirectDiffuse) / max(diffuseColor.rgb, vec3(0.02));
