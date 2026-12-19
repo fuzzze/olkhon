@@ -11,7 +11,8 @@
 трактор «MTZ-80_ Lowpoly» — Vebis_V_stolb_GT (https://sketchfab.com/3d-models/mtz-80--lowpoly-6c1da5c5d3aa424cb5ac35d4833af047), изменено;
 рыба «Animated Low poly Fish» — Atlas (https://sketchfab.com/3d-models/animated-low-poly-fish-64adc2e5a4be471e8279532b9610c878), изменено;
 палатка «low poly camp / tent house» — KH_Ethan (https://sketchfab.com/3d-models/low-poly-camp-tent-house-415cf6bff5264342ab059ae842fa3180), изменено;
-Ан-2 построен заново по мотивам «aircraft an2» — Pineriver (https://sketchfab.com/3d-models/aircraft-an2-46123f6f82ec4c2aaa268bc0df68b4b3).
+Ан-2 построен заново по мотивам «aircraft an2» — Pineriver (https://sketchfab.com/3d-models/aircraft-an2-46123f6f82ec4c2aaa268bc0df68b4b3);
+в Песочнице — сама эта модель, изменено.
 
 Звуки: Sonniss GDC Game Audio Bundle, записи наблюдателей iNaturalist (CC BY 4.0 / CC0), Kenney и OpenGameArt (CC0) —
 полный список с авторами: audio/CREDITS.txt.
