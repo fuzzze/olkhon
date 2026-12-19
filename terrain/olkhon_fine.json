@@ -1,0 +1,10 @@
+{
+  "source": "Copernicus GLO-30 DEM (ESA, (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018)",
+  "F": 4,
+  "cols": 2045,
+  "rows": 1597,
+  "step": 0.5,
+  "waterMark": -128,
+  "layout": "Int8, row 0 = north; остаток (мелкая − плоскость крупной клетки) в шагах step реальных м; -128 — вода",
+  "landAbsResP99": 13.813227653503418
+}
