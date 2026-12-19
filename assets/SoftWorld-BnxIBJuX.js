@@ -1,4 +1,4 @@
-import{H as e,M as t,Ot as n,xn as r}from"./achievements-CNU6b5Rs.js";import{u as i}from"./main-WSewPJzn.js";var a=`
+import{H as e,M as t,Ot as n,xn as r}from"./achievements-CNU6b5Rs.js";import{u as i}from"./main-Dch_cFPI.js";var a=`
 uniform float uSoftT;
 float sdH(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
 float sdN(vec2 p) {
@@ -19,21 +19,44 @@ vec3 softDetail(vec3 wp, vec3 base) {
 }
 `,o=`
 #ifdef ROCK_FACE
-vec3 rockTex(float u, vec3 wp, float layer, float mid, float fine) {
+float sdJ(float t) { float i = floor(t); return mix(sdH(vec2(i, 1.7)), sdH(vec2(i + 1.0, 1.7)), fract(t)); }
+vec3 rockTex(float u, vec3 wp, float yy, float layer, float mid, float fine) {
   float y = wp.y, lf = fract(layer), li = floor(layer);
   float joint = 1.0 - (1.0 - smoothstep(0.0, 0.06, lf) * smoothstep(1.0, 0.94, lf)) * smoothstep(0.35, 0.6, sdN(vec2(u * 0.15, li * 3.1)));
   float bw = 0.1 + 0.16 * sdH(vec2(li, 3.0));
-  float bu = u * bw + sdH(vec2(li, 11.0)) * 5.0 + sdN(vec2(u * 0.2, y * 0.45)) * 0.8;
+  float bu = u * bw + sdH(vec2(li, 11.0)) * 5.0 + sdJ(y * 0.45 + li * 1.3) * 0.45;
   float bf = fract(bu), bi = floor(bu);
   float crack = 1.0 - (1.0 - smoothstep(0.0, 0.05, bf) * smoothstep(1.0, 0.95, bf)) * step(0.45, sdH(vec2(bi, li + 0.5)));
   float tone = sdH(vec2(li, 7.0)) * 0.55 + sdH(vec2(bi, li)) * 0.45;
   vec3 grey = vec3(0.17, 0.165, 0.155), light = vec3(0.36, 0.35, 0.32), dark = vec3(0.04, 0.042, 0.04);
   vec3 c = mix(grey, light, tone);
   c = mix(c, dark, (1.0 - joint) * 0.5 * mid + (1.0 - crack) * 0.45 * mid);
-  c *= 0.62 + 0.76 * sdN(vec2(u * 0.07, y * 0.09) + 17.0);
-  c *= 0.78 + 0.3 * sdN(vec2(u * 0.35, y * 0.025) + 61.0);
-  float lich = smoothstep(0.78, 0.9, sdN(vec2(u * 0.3, y * 0.3) + 29.0)) * (0.4 + 0.6 * fine);
-  c = mix(c, vec3(0.42, 0.17, 0.05), lich * 0.4);
+  float l1t = yy * 1.7 + sdJ(u * 0.12 + floor(yy * 1.7) * 3.1) * 0.35;
+  float l1 = fract(l1t), w1 = 0.04 + 0.08 * sdH(vec2(floor(l1t), 2.0));
+  float lam1 = (1.0 - smoothstep(0.0, w1, l1)) * step(0.4, sdN(vec2(u * 0.18, floor(l1t) * 1.7)));
+  float l2t = yy * 4.6 + sdJ(u * 0.3 + floor(yy * 4.6) * 1.7) * 0.3;
+  float l2 = fract(l2t);
+  float lam2 = (1.0 - smoothstep(0.0, 0.12, l2)) * step(0.5, sdN(vec2(u * 0.5, floor(l2t) * 2.3)));
+  float v1 = u * 0.45 + sdJ(y * 0.35 + u * 0.05) * 0.6;
+  float cv1 = (1.0 - smoothstep(0.0, 0.03 + 0.05 * sdH(vec2(floor(v1), 5.0)), fract(v1))) * step(0.45, sdN(vec2(floor(v1) * 1.9, y * 0.18)));
+  float v2 = u * 1.3 + sdJ(y * 0.9 + floor(u * 1.3) * 0.7) * 0.7;
+  float cv2 = (1.0 - smoothstep(0.0, 0.08, fract(v2))) * step(0.55, sdN(vec2(floor(v2) * 2.7, y * 0.45)));
+  float v3 = u * 3.4 + sdJ(y * 2.2 + floor(u * 3.4) * 0.9) * 0.8;
+  float cv3 = (1.0 - smoothstep(0.0, 0.12, fract(v3))) * step(0.62, sdN(vec2(floor(v3) * 3.1, y * 1.1)));
+  float dg1 = (u * 0.8 + y * 0.6) * 0.2 + sdJ(u * 0.07 - y * 0.05) * 0.5;
+  float dg2 = (u * 0.7 - y * 0.7) * 0.17 + sdJ(u * 0.06 + y * 0.08 + 4.0) * 0.5;
+  float cd = max((1.0 - smoothstep(0.0, 0.035, fract(dg1))) * step(0.6, sdN(vec2(floor(dg1) * 3.3, u * 0.08))),
+                 (1.0 - smoothstep(0.0, 0.035, fract(dg2))) * step(0.64, sdN(vec2(floor(dg2) * 2.1, y * 0.08))));
+  float lines = max(max(lam1 * 0.6, cv1 * 0.7) * mid, max(max(lam2, max(cv2, cv3)) * 0.5, cd * 0.55) * fine);
+  c = mix(c, dark, lines);
+  float edge = (smoothstep(w1, w1 + 0.03, l1) - smoothstep(w1 + 0.03, w1 + 0.12, l1)) * step(0.4, sdN(vec2(u * 0.18, floor(l1t) * 1.7)));
+  edge += (smoothstep(0.06, 0.09, fract(v1)) - smoothstep(0.09, 0.18, fract(v1))) * step(0.45, sdN(vec2(floor(v1) * 1.9, y * 0.18)));
+  c *= 1.0 + 0.16 * edge * mid;
+  c *= mix(mix(0.78, 1.06, smoothstep(0.0, 0.45, l1)), 1.0, 1.0 - mid);
+  c *= 0.85 + 0.3 * sdN(vec2(u * 0.6, y * 0.8) + 33.0);
+  float lzone = smoothstep(0.6, 0.8, sdN(vec2(u * 0.12, y * 0.12) + 29.0));
+  float lich = lzone * mix(0.5, step(0.62, sdN(vec2(u, y) * 3.7 + 13.0)), fine);
+  c = mix(c, vec3(0.42, 0.17, 0.05), lich * 0.45);
   c *= 0.84 + 0.32 * (sdN(vec2(u, y) * 1.7) * 0.6 + sdN(vec2(u, y) * 5.3) * 0.4 * fine);
   return c;
 }
@@ -46,7 +69,7 @@ vec3 rockFace(vec3 wp, vec3 nW, vec3 base) {
   float yy = wp.y + warp + dot(wp.xz, vec2(0.035, 0.02));
   float layer = yy * 0.24 + sdN(vec2(yy * 0.08, 5.0)) * 1.4;
   vec2 w = pow(abs(nW.xz) + 1e-3, vec2(4.0));
-  vec3 c = (rockTex(wp.z, wp, layer, mid, fine) * w.x + rockTex(wp.x, wp, layer, mid, fine) * w.y) / (w.x + w.y);
+  vec3 c = (rockTex(wp.z, wp, yy, layer, mid, fine) * w.x + rockTex(wp.x, wp, yy, layer, mid, fine) * w.y) / (w.x + w.y);
   c = mix(c, c * vec3(0.8, 0.86, 0.78), smoothstep(0.62, 0.85, sdN(wp.xz * 0.03 + wp.y * 0.02 + 51.0)) * 0.6);
   c = mix(c, c * vec3(1.6, 1.08, 0.58), smoothstep(0.5, 0.78, sdN(wp.xz * 0.014 + wp.y * 0.03 + 11.0)) * 0.85);
   c *= 0.85 + 0.3 * sdN(wp.xz * 0.006 + wp.y * 0.004);
