@@ -1,4 +1,4 @@
-import{At as e,H as t,Nt as n,V as r,bn as i,en as a,mn as o}from"./achievements-B5i69woH.js";import{B as s}from"./main-Dr0XTuUx.js";var c={SIZE:1024,HX:45,Y0:-6,YH:32,DETAIL:6},l={N:[0,0,512,256],S:[512,0,512,256],E:[0,256,512,256],W:[512,256,512,256],T:[0,512,512,512],D:[512,512,512,512]},u=`
+import{At as e,H as t,Nt as n,V as r,bn as i,en as a,mn as o}from"./achievements-BMeJtDL7.js";import{B as s}from"./main-_eiSmm7x.js";var c={SIZE:1024,HX:45,Y0:-6,YH:32,DETAIL:6},l={N:[0,0,512,256],S:[512,0,512,256],E:[0,256,512,256],W:[512,256,512,256],T:[0,512,512,512],D:[512,512,512,512]},u=`
 uniform sampler2D shSkinMap;
 varying vec3 vShP;
 varying vec3 vShN;
