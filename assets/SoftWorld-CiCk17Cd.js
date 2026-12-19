@@ -1,4 +1,4 @@
-import{H as e,M as t,Ot as n,xn as r}from"./achievements-CNU6b5Rs.js";import{u as i}from"./main-Dr-hoNgj.js";var a=`
+import{H as e,M as t,Ot as n,xn as r}from"./achievements-CNU6b5Rs.js";import{u as i}from"./main-BnIuAJ_r.js";var a=`
 uniform float uSoftT;
 float sdH(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
 float sdN(vec2 p) {
@@ -40,7 +40,7 @@ vec3 rockTex(float u, vec3 wp, float yy, float mid, float fine) {
   vec3 A = rkVor(q * 0.16);
   vec2 q2 = q * 0.55 + vec2(rkFbm(q * 0.2 + 3.0), rkFbm(q * 0.2 - 3.0)) * 1.6;
   vec3 B = rkVor(q2);
-  vec3 grey = vec3(0.19, 0.19, 0.185), light = vec3(0.38, 0.38, 0.36), dark = vec3(0.045, 0.047, 0.045);
+  vec3 grey = vec3(0.21, 0.18, 0.145), light = vec3(0.41, 0.36, 0.3), dark = vec3(0.05, 0.042, 0.035);
   float f1 = rkFbm(q * 0.11 + 31.0), f2 = rkFbm(p * 0.9 + 7.0);
   float tone = A.z * 0.25 + f1 * 0.6;
   vec3 c = mix(grey, light, tone);
