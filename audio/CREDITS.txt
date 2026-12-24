@@ -34,7 +34,7 @@ AllKhon — звуки: источники и лицензии
    PMSFX - STEPS Dirt & Gravel  →  fs_dirt
    PMSFX - STEPS Dry Grass & Shrubs  →  fs_grass
    Pole Position - Barking Dog  →  dog
-   Pole Position - Tugboat Deutz VM 145  →  ferry_engine
+   Pole Position - Tugboat Deutz VM 145  →  ferry_engine, yaro_idle, yaro_r1, yaro_r2, yaro_r3, yaro_start
    Pole Position Production - Grumman F6F Hellcat  →  plane_high, plane_idle, plane_mid
    Pole Position Production - Suzuki KingQuad 750AXI 2017  →  quad_idle, quad_run
    RYK-Sounds - Footstep  →  fs_grass

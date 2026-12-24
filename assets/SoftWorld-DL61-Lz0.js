@@ -1,4 +1,4 @@
-import{A as e,Rn as t,U as n,Wi as r,ft as i,ro as a,tr as o,zi as s}from"./three.core-BF58tRDi.js";import{t as c}from"./config-Dnv2z4bw.js";import{d as l,u}from"./main-CngYNQ0k.js";function d(){let e=new Uint8Array(65536),n=e=>e-Math.floor(e);for(let t=0;t<256;t++)for(let r=0;r<256;r++){let i=n(r*.1031),a=n(t*.103),o=i*(a+33.33)+a*(i+33.33);i+=o,a+=o,e[t*256+r]=Math.round(n((i+a)*i)*255)}let a=new i(e,256,256,s);return a.wrapS=a.wrapT=r,a.magFilter=a.minFilter=t,a.needsUpdate=!0,a}var f={value:null},p=`
+import{A as e,Rn as t,U as n,Wi as r,ft as i,ro as a,tr as o,zi as s}from"./three.core-BF58tRDi.js";import{t as c}from"./config-Dnv2z4bw.js";import{d as l,u}from"./main-CwhHizQh.js";function d(){let e=new Uint8Array(65536),n=e=>e-Math.floor(e);for(let t=0;t<256;t++)for(let r=0;r<256;r++){let i=n(r*.1031),a=n(t*.103),o=i*(a+33.33)+a*(i+33.33);i+=o,a+=o,e[t*256+r]=Math.round(n((i+a)*i)*255)}let a=new i(e,256,256,s);return a.wrapS=a.wrapT=r,a.magFilter=a.minFilter=t,a.needsUpdate=!0,a}var f={value:null},p=`
 uniform sampler2D uSoftNoise;
 float sdN(vec2 p) {
   vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
