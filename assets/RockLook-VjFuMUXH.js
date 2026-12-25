@@ -1,4 +1,4 @@
-import{A as e,ro as t,tr as n}from"./three.core-BF58tRDi.js";import{a as r,q as i}from"./main-CdjK7Ou-.js";var a=`
+import{A as e,ro as t,tr as n}from"./three.core-BF58tRDi.js";import{a as r,q as i}from"./main-CcEdYaEX.js";var a=`
 varying vec3 vRkW;
 varying vec3 vRkN;
 float rkH(vec3 p) { p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
@@ -6,6 +6,18 @@ float rkN(vec3 x) {
   vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(mix(rkH(i), rkH(i + vec3(1.0, 0.0, 0.0)), f.x), mix(rkH(i + vec3(0.0, 1.0, 0.0)), rkH(i + vec3(1.0, 1.0, 0.0)), f.x), f.y),
              mix(mix(rkH(i + vec3(0.0, 0.0, 1.0)), rkH(i + vec3(1.0, 0.0, 1.0)), f.x), mix(rkH(i + vec3(0.0, 1.0, 1.0)), rkH(i + vec3(1.0, 1.0, 1.0)), f.x), f.y), f.z);
+}
+vec4 rkND(vec3 x) {
+  vec3 i = floor(x), f = fract(x), u = f * f * (3.0 - 2.0 * f), du = 6.0 * f * (1.0 - f);
+  float a = rkH(i), b = rkH(i + vec3(1.0, 0.0, 0.0)), c = rkH(i + vec3(0.0, 1.0, 0.0)), d = rkH(i + vec3(1.0, 1.0, 0.0));
+  float e = rkH(i + vec3(0.0, 0.0, 1.0)), g = rkH(i + vec3(1.0, 0.0, 1.0)), h = rkH(i + vec3(0.0, 1.0, 1.0)), k = rkH(i + vec3(1.0, 1.0, 1.0));
+  float k1 = b - a, k2 = c - a, k3 = e - a, k4 = a - b - c + d, k5 = a - c - e + h, k6 = a - b - e + g, k7 = -a + b + c - d + e - g - h + k;
+  return vec4(a + k1 * u.x + k2 * u.y + k3 * u.z + k4 * u.x * u.y + k5 * u.y * u.z + k6 * u.z * u.x + k7 * u.x * u.y * u.z,
+              du * vec3(k1 + k4 * u.y + k6 * u.z + k7 * u.y * u.z, k2 + k5 * u.z + k4 * u.x + k7 * u.z * u.x, k3 + k6 * u.x + k5 * u.y + k7 * u.x * u.y));
+}
+vec4 rkFD(vec3 p) {
+  vec4 a = rkND(p), b = rkND(p * 2.03 + 3.1), c = rkND(p * 4.01 + 7.7);
+  return vec4(a.x * 0.5 + b.x * 0.3 + c.x * 0.2, a.yzw * 0.5 + b.yzw * (0.3 * 2.03) + c.yzw * (0.2 * 4.01));
 }
 float rkF(vec3 p) { return rkN(p) * 0.5 + rkN(p * 2.03 + 3.1) * 0.3 + rkN(p * 4.01 + 7.7) * 0.2; }
 varying vec3 vRkEV;
@@ -17,30 +29,59 @@ const float RK_EDGE = 1.0;
 #endif
 float rkLine(float v, float wdt) { return 1.0 - smoothstep(wdt * 0.4, wdt, abs(v)); }
 float rkCracks(vec3 w, float aa, float steep) {
+  float m1 = steep > 0.0 ? smoothstep(0.48, 0.62, rkN(w * 0.09 + 40.0)) * steep : 0.0;
+  float m2 = steep > 0.0 ? smoothstep(0.52, 0.66, rkN(w * 0.11 - 12.0)) * steep : 0.0;
+  float m3 = smoothstep(0.62, 0.72, rkN(w * 0.15 + 9.0)) * (0.25 + 0.75 * steep);
+  if (m3 > 0.0) m3 *= smoothstep(0.45, 0.6, rkN(w * 0.6 + 14.0));
+  if (m1 + m2 + m3 <= 0.0) return 0.0;
   float tw = 0.45 + 0.9 * rkN(w * 0.35 + 61.0);
-  float j = rkN(w * vec3(0.22, 0.045, 0.22) + 3.0) + (rkN(w * 1.7) - 0.5) * 0.02;
-  float c1 = rkLine(j - 0.5, 0.022 * tw + aa) * smoothstep(0.48, 0.62, rkN(w * 0.09 + 40.0)) * steep;
-  float j2 = rkN(w * vec3(0.16, 0.04, 0.3) + 17.0) + (rkN(w * 1.9 + 5.0) - 0.5) * 0.02;
-  float c2 = rkLine(j2 - 0.5, 0.012 * tw + aa) * smoothstep(0.52, 0.66, rkN(w * 0.11 - 12.0)) * steep;
-  float b = sin(dot(w, vec3(0.42, 1.0, 0.27)) * 0.62 + rkF(w * 0.06) * 1.6 + floor(rkN(w * 0.35 + 21.0) * 4.0) * 0.5 + (rkN(w * 2.1) - 0.5) * 0.06);
-  float c3 = rkLine(b, (0.035 + aa * 3.0) * tw) * smoothstep(0.62, 0.72, rkN(w * 0.15 + 9.0)) * smoothstep(0.45, 0.6, rkN(w * 0.6 + 14.0)) * (0.25 + 0.75 * steep);
+  float c1 = 0.0, c2 = 0.0, c3 = 0.0;
+  if (m1 > 0.0) {
+    float j = rkN(w * vec3(0.22, 0.045, 0.22) + 3.0) - 0.5, wd = 0.022 * tw + aa;
+    if (abs(j) < wd + 0.01) c1 = rkLine(j + (rkN(w * 1.7) - 0.5) * 0.02, wd) * m1;
+  }
+  if (m2 > 0.0) {
+    float j2 = rkN(w * vec3(0.16, 0.04, 0.3) + 17.0) - 0.5, wd = 0.012 * tw + aa;
+    if (abs(j2) < wd + 0.01) c2 = rkLine(j2 + (rkN(w * 1.9 + 5.0) - 0.5) * 0.02, wd) * m2;
+  }
+  if (m3 > 0.0) {
+    float b = sin(dot(w, vec3(0.42, 1.0, 0.27)) * 0.62 + rkF(w * 0.06) * 1.6 + floor(rkN(w * 0.35 + 21.0) * 4.0) * 0.5 + (rkN(w * 2.1) - 0.5) * 0.06);
+    c3 = rkLine(b, (0.035 + aa * 3.0) * tw) * m3;
+  }
   return max(max(c1, c2 * 0.85), c3 * 0.7);
 }
-float rkErode(vec3 w) {
-  float e = rkF(w * 0.42 + 50.0) + (rkN(w * 2.4 + 4.0) - 0.5) * 0.12;
+float rkErode(vec3 w, float f0) {
+  float e = f0 + (rkN(w * 2.4 + 4.0) - 0.5) * 0.12;
+  if (e <= 0.46) return 0.0;
   float cell = 1.0 - abs(rkN(w * 1.3 + 8.0) * 2.0 - 1.0);
   return smoothstep(0.46, 0.72, e) * (0.6 + 0.4 * cell);
 }
+vec4 rkErodeD(vec3 w) {
+  vec4 a = rkFD(w * 0.42 + 50.0), b = rkND(w * 2.4 + 4.0);
+  float e = a.x + (b.x - 0.5) * 0.12, t = (e - 0.46) / 0.26;
+  if (t <= 0.0) return vec4(0.0);
+  vec3 de = a.yzw * 0.42 + b.yzw * (0.12 * 2.4);
+  vec4 q = rkND(w * 1.3 + 8.0);
+  float cl = 0.6 + 0.4 * (1.0 - abs(q.x * 2.0 - 1.0));
+  vec3 dcl = -0.8 * 1.3 * sign(q.x * 2.0 - 1.0) * q.yzw;
+  if (t >= 1.0) return vec4(cl, dcl);
+  float sm = t * t * (3.0 - 2.0 * t);
+  return vec4(sm * cl, de * (6.0 * t * (1.0 - t) / 0.26) * cl + dcl * sm);
+}
 vec2 rkEdges(vec3 w) {
   float dv = min(vRkEV.x, min(vRkEV.y, vRkEV.z)), dc = min(vRkEC.x, min(vRkEC.y, vRkEC.z));
-  float f = rkF(w * 1.3 + 70.0);
-  float wob = max(0.0, (f - 0.3) * 4.2) + (rkN(w * 5.0) - 0.5) * 0.6;
-  float chip = 1.0 - smoothstep(RK_EDGE * wob * 0.85, RK_EDGE * wob, dv);
-  float dirt = 1.0 - smoothstep(0.0, RK_EDGE * 1.3 * (0.4 + 0.6 * rkN(w * 1.1 + 90.0)), dc);
+  float chip = 0.0, dirt = 0.0;
+  if (dv < RK_EDGE * 3.3) {
+    float f = rkF(w * 1.3 + 70.0);
+    float wob = max(0.0, (f - 0.3) * 4.2) + (rkN(w * 5.0) - 0.5) * 0.6;
+    chip = 1.0 - smoothstep(RK_EDGE * wob * 0.85, RK_EDGE * wob, dv);
+  }
+  if (dc < RK_EDGE * 1.3) dirt = 1.0 - smoothstep(0.0, RK_EDGE * 1.3 * (0.4 + 0.6 * rkN(w * 1.1 + 90.0)), dc);
   return vec2(chip, dirt);
 }
 float rkEdgeCracks(vec3 w, float aa) {
   float dv = min(vRkEV.x, min(vRkEV.y, vRkEV.z));
+  if (dv >= RK_EDGE * 3.0) return 0.0;
   float k = rkN(w * vec3(0.8, 0.3, 0.8) + 33.0) + (rkN(w * 3.3) - 0.5) * 0.05;
   return rkLine(k - 0.5, 0.03 + aa) * (1.0 - smoothstep(RK_EDGE * 0.8, RK_EDGE * 3.0, dv)) * smoothstep(0.4, 0.55, rkN(w * 0.4 + 2.0));
 }
@@ -57,41 +98,43 @@ vec3 rockColor(vec3 base) {
   vec3 c = base * (0.9 + big * 0.2) * mix(vec3(1.04, 1.0, 0.94), vec3(0.95, 0.985, 1.03), smoothstep(0.35, 0.65, rkN(w * 0.031 + 5.0)));
   float band = sin(dot(w, vec3(0.42, 1.0, 0.27)) * 1.7 + rkF(w * 0.21) * 5.0);
   c *= 1.0 + band * 0.045 * mid;
-  float vn = abs(sin(dot(w, vec3(0.42, 1.0, 0.27)) * 0.43 + rkF(w * 0.05) * 1.2));
-  c = mix(c, vec3(0.93, 0.92, 0.89), (1.0 - smoothstep(0.0, 0.035, vn)) * smoothstep(0.5, 0.62, rkN(w * 0.06 - 7.0)) * 0.22 * mid);
-  c *= 1.0 + ((rkN(w * 2.6) - 0.5) * 0.05 + (rkN(w * 7.3 + 2.0) - 0.5) * 0.03) * fine;
+  float vk = smoothstep(0.5, 0.62, rkN(w * 0.06 - 7.0)) * 0.22 * mid;
+  if (vk > 0.0) {
+    float vn = abs(sin(dot(w, vec3(0.42, 1.0, 0.27)) * 0.43 + rkF(w * 0.05) * 1.2));
+    c = mix(c, vec3(0.93, 0.92, 0.89), (1.0 - smoothstep(0.0, 0.035, vn)) * vk);
+  }
+  if (fine > 0.0) c *= 1.0 + ((rkN(w * 2.6) - 0.5) * 0.05 + (rkN(w * 7.3 + 2.0) - 0.5) * 0.03) * fine;
   float steep = 1.0 - smoothstep(0.35, 0.75, nW.y);
-  float er = rkErode(w);
+  float ef = rkF(w * 0.42 + 50.0), er = rkErode(w, ef);
   c *= mix(1.0, 0.68, er * mid);
-  c *= 1.0 + (1.0 - er) * smoothstep(0.35, 0.2, rkF(w * 0.42 + 50.0)) * 0.06 * mid;
+  c *= 1.0 + (1.0 - er) * smoothstep(0.35, 0.2, ef) * 0.06 * mid;
   float aa = length(fwidth(w)) * 0.05;
 #ifdef ROCK_BOULDER
   float ecK = 0.25;
 #else
   float ecK = 0.9;
 #endif
-  float cr = max(rkCracks(w, aa, steep), rkEdgeCracks(w, aa) * ecK) * near;
+  float cr = near > 0.0 ? max(rkCracks(w, aa, steep), rkEdgeCracks(w, aa) * ecK) * near : 0.0;
   c *= 1.0 - cr * 0.6;
-  c *= 1.0 + (rkCracks(w + vec3(0.12, 0.12, 0.0), aa * 3.0 + 0.02, steep) - cr) * 0.12 * near;
+  if (near > 0.0) c *= 1.0 + (rkCracks(w + vec3(0.12, 0.12, 0.0), aa * 3.0 + 0.02, steep) - cr) * 0.12 * near;
   vec2 ed = rkEdges(w);
   float edn = smoothstep(450.0, 40.0, d);
   c = mix(c, c * vec3(1.2, 1.17, 1.11), ed.x * edn);
   c *= 1.0 - (ed.x * (1.0 - ed.x)) * 0.7 * edn;
   c *= mix(1.0, 0.62, ed.y * edn);
-  float streak = rkN(vec3(w.x * 0.8, w.y * 0.03, w.z * 0.8) + 31.0);
-  c *= mix(1.0, 0.8, smoothstep(0.62, 0.86, streak) * steep * mid);
+  if (steep * mid > 0.0) {
+    float streak = rkN(vec3(w.x * 0.8, w.y * 0.03, w.z * 0.8) + 31.0);
+    c *= mix(1.0, 0.8, smoothstep(0.62, 0.86, streak) * steep * mid);
+  }
   float up = (0.35 + 0.65 * smoothstep(0.0, 0.6, nW.y)) * (1.0 - cr) * (1.0 - ed.x);
   float lp = rkF(w * 0.33 + 11.0), spots = 0.6 + 0.4 * rkN(w * 3.1);
   c = mix(c, vec3(0.82, 0.58, 0.34) * (0.75 + lum * 0.4), smoothstep(0.6, 0.7, lp) * spots * up * 0.6);
   float lg = rkF(w * 0.26 - 23.0);
   c = mix(c, vec3(0.52, 0.56, 0.47) * (0.8 + lum * 0.4), smoothstep(0.58, 0.68, lg) * spots * up * 0.5);
-  float wet = 1.0 - smoothstep(-0.1, 1.3 + rkN(w * 0.5) * 0.8, vRkW.y);
+  float wet = vRkW.y < 2.1 ? 1.0 - smoothstep(-0.1, 1.3 + rkN(w * 0.5) * 0.8, vRkW.y) : 0.0;
   c *= mix(1.0, 0.66, wet);
   c = mix(c, c * vec3(0.82, 0.95, 0.8), 1.0 - smoothstep(-1.2, -0.2, vRkW.y));
   return c;
-}
-float rkHeight(vec3 w, float aa, float near, float steep) {
-  return rkF(w * 0.7) + rkN(w * 3.0) * 0.08 - rkErode(w) * 0.55 - rkCracks(w, aa, steep) * 0.12 * near;
 }
 vec3 rockBump(vec3 n) {
   vec3 w = vRkW;
@@ -104,12 +147,17 @@ vec3 rockBump(vec3 n) {
   float near = smoothstep(260.0, 30.0, d), aa = length(fwidth(w)) * 0.05;
   float steep = 1.0 - smoothstep(0.35, 0.75, normalize(vRkN).y);
   const float e = 0.06;
-  float h0 = rkHeight(w, aa, near, steep);
-  vec3 g = vec3(rkHeight(w + vec3(e, 0.0, 0.0), aa, near, steep), rkHeight(w + vec3(0.0, e, 0.0), aa, near, steep), rkHeight(w + vec3(0.0, 0.0, e), aa, near, steep)) - h0;
-  g /= e;
+  vec3 g = rkFD(w * 0.7).yzw * 0.7 + rkND(w * 3.0).yzw * (0.08 * 3.0) - rkErodeD(w).yzw * 0.55;
+  if (near > 0.0) {
+    float c0 = rkCracks(w, aa, steep);
+    vec3 cg = vec3(rkCracks(w + vec3(e, 0.0, 0.0), aa, steep), rkCracks(w + vec3(0.0, e, 0.0), aa, steep), rkCracks(w + vec3(0.0, 0.0, e), aa, steep)) - c0;
+    g -= cg / e * 0.12 * near;
+  }
   float chip = rkEdges(w).x;
+  if (chip > 0.0) {
   vec3 gc = vec3(rkN(w * 1.6 + vec3(e, 0.0, 0.0)), rkN(w * 1.6 + vec3(0.0, e, 0.0)), rkN(w * 1.6 + vec3(0.0, 0.0, e))) - rkN(w * 1.6);
   g += gc / e * chip * 1.8;
+  }
   vec3 gv = (viewMatrix * vec4(g, 0.0)).xyz;
   gv -= dot(gv, n) * n;
   return normalize(n - gv * 0.1 * amp);
