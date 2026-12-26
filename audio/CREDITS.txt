@@ -85,4 +85,5 @@ AllKhon — звуки: источники и лицензии
    OpenGameArt — «Opening and Closing a Map Sounds», CC0  →  map_close, map_open
 
 4. Предоставлены автором игры: freefall.mp3, canopy-pop.mp3; из его подборки (refs/Sounds): «легковой автомобиль» →
-   uaz_start, uaz_idle, uaz_r1…r3; «катер» → boat_idle, boat_r1…r3; «сигналка» → find_alarm.
+   uaz_start, uaz_idle, uaz_r1…r3; «катер» → boat_idle, boat_r1…r3; «сигналка» → find_alarm;
+   «хивус» («Airboat Steady», SFX Producer) → khivus_start, khivus_idle, khivus_r1…r3. Звуки khivus_air и khivus_down — свои, из шума.
