@@ -88,4 +88,6 @@ AllKhon — звуки: источники и лицензии
    uaz_start, uaz_idle, uaz_r1…r3; «катер» → boat_idle, boat_r1…r3; «сигналка» → find_alarm;
    «хивус» («Airboat Steady», SFX Producer) → khivus_start, khivus_idle, khivus_r1…r3. Звуки khivus_air и khivus_down — свои, из шума.
 
-Зима (w_*.mp3): лёд Байкала, хруст снега, вьюга — синтез, tools/audio/winter.py (CC0).
+Зима (w_*.mp3): лёд Байкала, вьюга, шины — синтез, tools/audio/winter.py (CC0).
+   Шаги по снегу — записи: Ryding, freesound.org/people/Ryding/sounds/94337 (CC0; нарезка из Minetest Game)  →  w_snow_1…5, w_deep_1…5
+   Kenney — Impact Sounds (kenney.nl), CC0  →  w_deep_1…5
