@@ -1,4 +1,4 @@
-import{$r as e,Dr as t,F as n,Rn as r,U as i,Yt as a,_r as o,ar as s,do as c,ea as l,io as u,jr as d,no as f,ta as p}from"./three.core-BF58tRDi.js";import{D as m,E as h,T as g,w as _}from"./main-DtmPKG93.js";var v=128,y=256,b=16,x=4.5,S={uWetT:{value:null},uWetC:{value:new u(0,0,v,0)}},C=`
+import{$r as e,Dr as t,F as n,Rn as r,U as i,Yt as a,_r as o,ar as s,do as c,ea as l,io as u,jr as d,no as f,ta as p}from"./three.core-BF58tRDi.js";import{l as m,n as h,r as g,s as _}from"./Water-Blzb_91F.js";var v=128,y=256,b=16,x=4.5,S={uWetT:{value:null},uWetC:{value:new u(0,0,v,0)}},C=`
   varying vec2 vUv;
   void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,w=class{constructor(i,u,h){this.renderer=i,this.terrain=u;let _={type:a,format:e,depthBuffer:!1,minFilter:r,magFilter:r};this.wet=[new c(y,y,_),new c(y,y,_)],this.ground=new c(y,y,{..._,depthBuffer:!0,minFilter:o,magFilter:o}),this.cur=0,this.center=null,this.cam=new t(-64,v/2,v/2,-64,1,2e3),this.cam.up.set(0,0,-1),this.heightMat=new p({vertexShader:`varying float vY; void main() { vec4 w = modelMatrix * vec4(position, 1.0); vY = w.y; gl_Position = projectionMatrix * viewMatrix * w; }`,fragmentShader:`varying float vY; void main() { gl_FragColor = vec4(vY, 0.0, 0.0, 1.0); }`,side:2});let b=h.uniforms;this.pass=new s(new d(2,2),new p({vertexShader:C,fragmentShader:`
           uniform float uTime;
@@ -23,7 +23,7 @@ uniform float uWet;
 uniform vec3 uWetSandC;
 uniform sampler2D uWetT;
 uniform vec4 uWetC;
-${h}
+${_}
 float wsH(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
 float wsN(vec2 p) {
   vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -65,7 +65,7 @@ float wsN(vec2 p) {
     float fr = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 4.0);
     outgoingLight *= 1.0 + wetK * (0.15 + 1.1 * fr);
   }
-`;function k(e){if(e.userData.wetPatched)return;let t=e.onBeforeCompile,n=e.customProgramCacheKey?.()??``;e.onBeforeCompile=(n,r)=>{t?.call(e,n,r),n.uniforms.uWet=T.uWet,n.uniforms.uWetSandC=T.uWetSandC,Object.assign(n.uniforms,_),n.uniforms.uWetT=S.uWetT,n.uniforms.uWetC=S.uWetC,n.fragmentShader=n.fragmentShader.replace(`#include <common>`,`#include <common>
+`;function k(e){if(e.userData.wetPatched)return;let t=e.onBeforeCompile,n=e.customProgramCacheKey?.()??``;e.onBeforeCompile=(n,r)=>{t?.call(e,n,r),n.uniforms.uWet=T.uWet,n.uniforms.uWetSandC=T.uWetSandC,Object.assign(n.uniforms,h),n.uniforms.uWetT=S.uWetT,n.uniforms.uWetC=S.uWetC,n.fragmentShader=n.fragmentShader.replace(`#include <common>`,`#include <common>
 #ifdef WET_SAND
 `+E+`
 #endif`).replace(`#include <emissivemap_fragment>`,`#ifdef WET_SAND
