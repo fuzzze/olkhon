@@ -11,7 +11,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Ольхон" />
-    <script type="module" crossorigin src="./assets/main-Ci8bIQSu.js"></script>
+    <script type="module" crossorigin src="./assets/main-DE3X4uzh.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-DK3Fl9T5.js">
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
     <link rel="modulepreload" crossorigin href="./assets/three.core-BF58tRDi.js">
@@ -19,21 +19,21 @@
     <link rel="modulepreload" crossorigin href="./assets/skModels-BBPfJ_vZ.js">
     <link rel="modulepreload" crossorigin href="./assets/skyEnv-BzfLhd2z.js">
     <link rel="modulepreload" crossorigin href="./assets/achievementModels-mkQCXCVm.js">
-    <link rel="modulepreload" crossorigin href="./assets/TouchControls-BNCLm0cG.js">
+    <link rel="modulepreload" crossorigin href="./assets/TouchControls-Co_i0OPc.js">
     <link rel="modulepreload" crossorigin href="./assets/places-CJfLJdvS.js">
     <link rel="modulepreload" crossorigin href="./assets/noise-EblY29bR.js">
     <link rel="modulepreload" crossorigin href="./assets/Wetness-CS7e7Mel.js">
     <link rel="modulepreload" crossorigin href="./assets/Terrain-C83WuyUS.js">
     <link rel="modulepreload" crossorigin href="./assets/WaterSSR-Dv6ntlUF.js">
     <link rel="modulepreload" crossorigin href="./assets/WaterMirror-C_S1VR0b.js">
-    <link rel="modulepreload" crossorigin href="./assets/Water-C2oMjlDn.js">
+    <link rel="modulepreload" crossorigin href="./assets/Water-CjBPKRgX.js">
     <link rel="modulepreload" crossorigin href="./assets/Roads-C-LZLcXm.js">
     <link rel="modulepreload" crossorigin href="./assets/SoftWorld-Ckku_AHK.js">
     <link rel="modulepreload" crossorigin href="./assets/rapier-BR_-CEU_.js">
     <link rel="modulepreload" crossorigin href="./assets/loaderModel-WY4W1IIk.js">
     <link rel="modulepreload" crossorigin href="./assets/defs-DHOR9iVf.js">
     <link rel="modulepreload" crossorigin href="./assets/Lasers-C1km_Eun.js">
-    <link rel="stylesheet" crossorigin href="./assets/main-CaphjM15.css">
+    <link rel="stylesheet" crossorigin href="./assets/main-By2G4pTp.css">
   </head>
   <body>
     <div id="app"></div>
@@ -42,34 +42,15 @@
 
     <div id="labels"></div>
 
-    <div id="hud-clock" class="panel" title="Время на острове — щелчок или T: +1 час"></div>
-    <div id="hud-wind" class="panel"><span class="arr">➤</span><span class="txt"></span></div>
+    <button id="hud-clock" title="Время на острове. Щелчок — плюс час"></button>
+    <div id="hud-wind"><span class="arr">➤</span><span class="txt"></span></div>
     <div id="hud-pois" class="panel"></div>
     <div id="hud-hint"></div>
     <div id="toast"></div>
-    <canvas id="minimap" title="Миникарта: вверху — куда смотрит камера, треугольники — точки интереса. Клик — большая карта"></canvas>
-    <div id="schedule">
-      <div class="panel sheet">
-        <button class="close" aria-label="Закрыть">×</button>
-        <h2>Паром «Ольхонские ворота»</h2>
-        <div class="sub">Переправа МРС (Сахюрта) — остров Ольхон</div>
-        <div class="body"></div>
-      </div>
-    </div>
+    <canvas id="minimap" title="Карта острова (M)"></canvas>
+    <div id="schedule"></div>
     <div id="buttons">
-      <button id="btn-settings" class="round" data-tip="Настройки">
-        <svg viewBox="0 0 24 24" width="21" height="21"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.5 7.5 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.5 7.5 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.5 7.5 0 0 0 1.7-1l2.4 1 2-3.4-2-1.6zM13 15.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4z" transform="translate(-1 0)"/></svg>
-      </button>
-      <button id="btn-keys" class="round" data-tip="Управление">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><rect x="8.6" y="4.2" width="6.8" height="6.8" rx="1.6"/><rect x="1.4" y="12.6" width="6.8" height="6.8" rx="1.6"/><rect x="8.6" y="12.6" width="6.8" height="6.8" rx="1.6"/><rect x="15.8" y="12.6" width="6.8" height="6.8" rx="1.6"/></svg>
-      </button>
-      <button id="btn-full" class="round" data-tip="Полный экран">
-        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 0h2v6h-6v-2h4v-4z"/></svg>
-      </button>
-      <button id="btn-sound" class="round" data-tip="Звук">
-        <svg class="on" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06A9 9 0 0 0 14 3.23z"/></svg>
-        <svg class="off" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zM19 12c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12a9 9 0 0 0-7-8.77v2.06A7 7 0 0 1 19 12zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a9 9 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z"/></svg>
-      </button>
+      <button id="btn-settings" class="round" data-tip="Меню  Esc" aria-label="Меню"></button>
     </div>
 
     <div id="poi-card" class="panel">
@@ -80,7 +61,7 @@
     </div>
 
     <div id="map">
-      <button class="map-close" aria-label="Закрыть карту">×</button>
+      <button class="map-close" aria-label="Закрыть карту"></button>
       <div id="map-stage"><canvas id="map-canvas"></canvas></div>
       <div id="map-bar">
         <div id="map-words-msg"></div>
@@ -101,22 +82,18 @@
       </div>
     </div>
 
+    <!-- «Управление» — страница меню (ui/Menu.js ставит рамку вокруг) -->
     <div id="help">
-      <div class="head">
-        <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><rect x="8.6" y="4.2" width="6.8" height="6.8" rx="1.6"/><rect x="1.4" y="12.6" width="6.8" height="6.8" rx="1.6"/><rect x="8.6" y="12.6" width="6.8" height="6.8" rx="1.6"/><rect x="15.8" y="12.6" width="6.8" height="6.8" rx="1.6"/></svg>
-        <b>Управление</b>
-        <button class="close" aria-label="Закрыть">×</button>
-      </div>
-      <div class="body">
-      <div class="col">
-      <div class="sec">Движение</div>
+      <div class="seg"><button data-g="move">Движение</button><button data-g="veh">Транспорт</button><button data-g="cam">Камера</button><button data-g="world">Мир</button></div>
+      <div class="kgroup" data-g="move">
         <div class="row"><span>Ехать, плыть, идти</span><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></div>
         <div class="row"><span>или стрелками</span><span class="keys"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span></div>
         <div class="row"><span>Быстрее</span><span class="keys"><kbd>Shift</kbd></span></div>
         <div class="row"><span>Фары</span><span class="keys"><kbd>O</kbd></span></div>
         <div class="row"><span>Тормоз, пешком — прыжок</span><span class="keys"><kbd>Пробел</kbd></span></div>
         <div class="row"><span>Поставить на колёса</span><span class="keys"><kbd>R</kbd></span></div>
-      <div class="sec">Транспорт</div>
+      </div>
+      <div class="kgroup" data-g="veh">
         <div class="row"><span>Сменить транспорт</span><span class="keys"><kbd>Tab</kbd></span></div>
         <div class="row"><span>Сразу на нужный транспорт</span><span class="keys"><kbd>1</kbd>–<kbd>7</kbd></span></div>
         <div class="row for-loader"><span>Погрузчик: стрела вверх / вниз</span><span class="keys"><kbd>Z</kbd><kbd>X</kbd></span></div>
@@ -129,73 +106,46 @@
         <div class="row"><span>Снижение</span><span class="keys"><kbd>X</kbd></span></div>
         <div class="row"><span>Руление и крен</span><span class="keys"><kbd>A</kbd><kbd>D</kbd></span></div>
       </div>
-      <div class="col">
-      <div class="sec">Камера</div>
-        <div class="row"><span>Осмотреться</span><span class="keys"><span class="move">✥</span><svg class="mouse" viewBox="0 0 16 24"><rect x="1" y="1" width="14" height="22" rx="7"/><line x1="8" y1="1" x2="8" y2="9"/></svg></span></div>
-        <div class="row"><span>Приблизить</span><span class="keys"><svg class="mouse wheel" viewBox="0 0 16 24"><rect x="1" y="1" width="14" height="22" rx="7"/><rect class="w" x="6.5" y="4" width="3" height="6" rx="1.5"/></svg></span></div>
+      <div class="kgroup" data-g="cam">
+        <div class="row"><span>Осмотреться</span><span class="keys"><svg class="mouse" viewBox="0 0 16 24"><rect x="1" y="1" width="14" height="22" rx="7"/><path d="M8 1v8"/></svg></span></div>
+        <div class="row"><span>Приблизить</span><span class="keys"><svg class="mouse" viewBox="0 0 16 24"><rect x="1" y="1" width="14" height="22" rx="7"/><path d="M8 5v5"/></svg></span></div>
         <div class="row"><span>Вид камеры: обычная / дальняя / от первого лица</span><span class="keys"><kbd>C</kbd></span></div>
         <div class="row"><span>Фотоаппарат</span><span class="keys"><kbd>P</kbd></span></div>
         <div class="row"><span>Объектив (с поднятой камерой)</span><span class="keys"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd></span></div>
         <div class="row"><span>Фотограф: идти, выше / ниже</span><span class="keys"><kbd>↑</kbd><kbd>↓</kbd><kbd>Z</kbd><kbd>X</kbd></span></div>
-        <div class="row"><span>Сетка: обычная / трети</span><span class="keys"><kbd>9</kbd><kbd>0</kbd></span></div>
+        <div class="row"><span>Сетка по третям</span><span class="keys"><kbd>0</kbd></span></div>
         <div class="row"><span>Снять кадр</span><span class="keys"><kbd>Enter</kbd></span></div>
         <div class="row"><span>Опустить фотоаппарат</span><span class="keys"><kbd>Esc</kbd></span></div>
-      <div class="sec">Мир</div>
+      </div>
+      <div class="kgroup" data-g="world">
         <div class="row"><span>Карта острова</span><span class="keys"><kbd>M</kbd></span></div>
         <div class="row"><span>Рыбалка (у воды или с лодки)</span><span class="keys"><kbd>J</kbd></span></div>
         <div class="row"><span>Время +1 час / −1 час</span><span class="keys"><kbd>T</kbd><kbd>Shift</kbd><kbd>T</kbd></span></div>
         <div class="row"><span>Закончить мини-игру</span><span class="keys"><kbd>N</kbd></span></div>
-        <div class="row"><span>Начать заново (удерживать 5 с)</span><span class="keys"><kbd>N</kbd></span></div>
+        <div class="row"><span>Начать заново (держать 5 секунд)</span><span class="keys"><kbd>N</kbd></span></div>
         <div class="row"><span>Убрать / вернуть интерфейс</span><span class="keys"><kbd>I</kbd></span></div>
         <div class="row"><span>Полный экран</span><span class="keys"><kbd>F</kbd></span></div>
         <div class="row"><span>Звук</span><span class="keys"><kbd>L</kbd></span></div>
         <div class="row"><span>Графика</span><span class="keys"><kbd>G</kbd></span></div>
         <div class="row"><span>Эта справка</span><span class="keys"><kbd>F1</kbd></span></div>
       </div>
-      </div>
+      <p class="note">Нажмите клавишу, и здесь будет видно, что она делает.</p>
     </div>
 
-    <!-- обложка по макету автора (design/UI.sketch: «title screen», «mobile title screen 1»);
-         фон — лёгкий SVG с размытием вместо растровой картинки -->
+    <!-- обложка: сам остров во весь экран (кадр из пути, public/cover.jpg), слева — название и меню -->
     <div id="loading">
-      <svg class="cover-bg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
-      <defs>
-      <linearGradient id="cover-sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#68c4da"/><stop offset=".25" stop-color="#8fd0dc"/><stop offset=".34" stop-color="#d4e0d8"/><stop offset=".45" stop-color="#d4d9c6"/>
-      </linearGradient>
-      <filter id="cover-blur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="26"/></filter>
-      </defs>
-      <g filter="url(#cover-blur)">
-      <rect x="-100" y="-100" width="2120" height="1280" fill="url(#cover-sky)"/>
-      <g transform="translate(0,-55)">
-      <path d="M-100,430 C120,400 300,440 420,480 C560,450 720,500 820,540 L820,1180 L-100,1180Z" fill="#5e9a16"/>
-      <path d="M1080,560 C1250,460 1500,430 1750,420 C1850,415 1950,450 2020,480 L2020,1180 L1080,1180Z" fill="#3f861a"/>
-      <path d="M-100,560 C300,540 700,580 1120,600 C1300,560 1500,560 2020,560 L2020,1180 L-100,1180Z" fill="#6a9a12"/>
-      <path d="M380,600 C700,580 1000,600 1200,640 L1180,700 C900,660 600,640 380,640Z" fill="#7aa014"/>
-      <path d="M1000,700 C1080,690 1150,700 1200,720 C1150,760 1060,760 1000,740Z" fill="#567f12"/>
-      <path d="M-100,760 C400,740 800,760 1200,790 L1000,1180 L-100,1180Z" fill="#709410"/>
-      <path d="M1420,640 C1650,620 1850,640 2020,680 L2020,1180 L940,1180 C1100,960 1260,780 1420,640Z" fill="#8a9f16"/>
-      </g></g>
-      </svg>
-      <!-- горизонтали настоящего рельефа (tools/make_cover_topo.py из карты высот острова) -->
-      <img class="cover-topo" src="cover-topo.svg" alt="" aria-hidden="true" />
+      <img class="cover-bg" src="cover.jpg" alt="" aria-hidden="true" />
       <div class="cover">
-        <div class="cover-title">
-          <img class="cover-logo" src="favicon.svg" alt="" />
-          <div class="cover-name">
-            <svg viewBox="0 0 474 87" preserveAspectRatio="none" aria-hidden="true"><polygon fill="#111" points="2,0 472,0 474,16 464,18 472.6,19.1 474,64 465,70 469,75 472,87 2,87 3,21 11,16 0,12"/></svg>
-            <h1>Внутренний Ольхон</h1>
-          </div>
-        </div>
+        <img class="cover-logo" src="favicon.svg" alt="" />
+        <h1>Внутренний<br>Ольхон</h1>
         <div class="cover-side">
           <div id="loading-status">Загрузка…</div>
           <nav class="cover-menu" aria-label="Меню">
-            <svg class="hl" viewBox="0 0 266 45" aria-hidden="true"><polygon fill="#f2b10c" points="1,5 234,5 243,0 266,0 265.2,8.5 257,11 264.7,12.9 262,40 242,40 237,45 4,45"/><polygon fill="#f2910c" points="234,5 243,0 242,40 237,45"/></svg>
             <button data-act="play">Продолжить путь</button>
             <button data-act="new">Начать заново</button>
             <button data-act="words">Я знаю слова</button>
             <button data-act="settings">Настройки</button>
-            <button data-act="help">Помощь</button>
+            <button data-act="help">Управление</button>
           </nav>
         </div>
       </div>
