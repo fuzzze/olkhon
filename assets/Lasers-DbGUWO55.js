@@ -1,4 +1,4 @@
-import{an as e,ar as t,in as n,jr as r,no as i,qt as a,ta as o,tr as s}from"./three.core-BF58tRDi.js";import{o as c}from"./SoftWorld-C3llcDh5.js";function l(e,{uniforms:t={},vertexShader:n,fragmentShader:r}){return new o({uniforms:{...t,tSceneDepth:e.dreamU.tSceneDepth,uRes:e.dreamU.uRes},vertexShader:n,fragmentShader:`
+import{an as e,ar as t,in as n,jr as r,no as i,qt as a,ta as o,tr as s}from"./three.core-BF58tRDi.js";import{o as c}from"./SoftWorld-DDYPhDI9.js";function l(e,{uniforms:t={},vertexShader:n,fragmentShader:r}){return new o({uniforms:{...t,tSceneDepth:e.dreamU.tSceneDepth,uRes:e.dreamU.uRes},vertexShader:n,fragmentShader:`
       uniform sampler2D tSceneDepth; uniform vec2 uRes;
       float dreamVisible() {
         float sd = texture2D(tSceneDepth, gl_FragCoord.xy / uRes).x;

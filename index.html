@@ -11,28 +11,27 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Ольхон" />
-    <script type="module" crossorigin src="./assets/main-VEx-muyD.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-DK3Fl9T5.js">
+    <script type="module" crossorigin src="./assets/main-yQlYoSKJ.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
     <link rel="modulepreload" crossorigin href="./assets/three.core-BF58tRDi.js">
     <link rel="modulepreload" crossorigin href="./assets/config-Dnv2z4bw.js">
     <link rel="modulepreload" crossorigin href="./assets/skModels-CqgHjC-m.js">
     <link rel="modulepreload" crossorigin href="./assets/skyEnv-BzfLhd2z.js">
-    <link rel="modulepreload" crossorigin href="./assets/achievementModels-BNugWtZ6.js">
-    <link rel="modulepreload" crossorigin href="./assets/TouchControls-Co_i0OPc.js">
-    <link rel="modulepreload" crossorigin href="./assets/places-CJfLJdvS.js">
-    <link rel="modulepreload" crossorigin href="./assets/noise-EblY29bR.js">
+    <link rel="modulepreload" crossorigin href="./assets/achievementModels-CGqFov0U.js">
     <link rel="modulepreload" crossorigin href="./assets/Wetness-CS7e7Mel.js">
-    <link rel="modulepreload" crossorigin href="./assets/Terrain-BffQNDmh.js">
+    <link rel="modulepreload" crossorigin href="./assets/noise-EblY29bR.js">
+    <link rel="modulepreload" crossorigin href="./assets/places-CJfLJdvS.js">
+    <link rel="modulepreload" crossorigin href="./assets/Terrain-C2usaZp6.js">
+    <link rel="modulepreload" crossorigin href="./assets/TouchControls-Co_i0OPc.js">
     <link rel="modulepreload" crossorigin href="./assets/WaterSSR-Dv6ntlUF.js">
     <link rel="modulepreload" crossorigin href="./assets/WaterMirror-C_S1VR0b.js">
-    <link rel="modulepreload" crossorigin href="./assets/Water-CM9iGT2L.js">
-    <link rel="modulepreload" crossorigin href="./assets/Roads-ByhDpyja.js">
-    <link rel="modulepreload" crossorigin href="./assets/SoftWorld-C3llcDh5.js">
+    <link rel="modulepreload" crossorigin href="./assets/Water-Ct6i-sgv.js">
+    <link rel="modulepreload" crossorigin href="./assets/Roads-D6vGBSGp.js">
+    <link rel="modulepreload" crossorigin href="./assets/SoftWorld-DDYPhDI9.js">
     <link rel="modulepreload" crossorigin href="./assets/rapier-BR_-CEU_.js">
-    <link rel="modulepreload" crossorigin href="./assets/loaderModel-CCbebF-Z.js">
-    <link rel="modulepreload" crossorigin href="./assets/defs-CNuOL-kq.js">
-    <link rel="modulepreload" crossorigin href="./assets/Lasers-LojXswD1.js">
+    <link rel="modulepreload" crossorigin href="./assets/loaderModel-CwlqOCvg.js">
+    <link rel="modulepreload" crossorigin href="./assets/defs-BVt4bizN.js">
+    <link rel="modulepreload" crossorigin href="./assets/Lasers-DbGUWO55.js">
     <link rel="stylesheet" crossorigin href="./assets/main-By2G4pTp.css">
   </head>
   <body>
@@ -48,7 +47,8 @@
     <div id="hud-hint"></div>
     <div id="toast"></div>
     <canvas id="minimap" title="Карта острова (M)"></canvas>
-    <div id="schedule"></div>
+    <!-- класс mpage у страниц меню — сразу в разметке: добавленный скриптом, он закрывал уже видимый блок с анимацией — окно мелькало на обложке -->
+    <div id="schedule" class="mpage"></div>
     <div id="buttons">
       <button id="btn-settings" class="round" data-tip="Меню  Esc" aria-label="Меню"></button>
     </div>
@@ -83,7 +83,7 @@
     </div>
 
     <!-- «Управление» — страница меню (ui/Menu.js ставит рамку вокруг) -->
-    <div id="help">
+    <div id="help" class="mpage">
       <div class="seg"><button data-g="move">Движение</button><button data-g="veh">Транспорт</button><button data-g="cam">Камера</button><button data-g="world">Мир</button></div>
       <div class="kgroup" data-g="move">
         <div class="row"><span>Ехать, плыть, идти</span><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></div>
