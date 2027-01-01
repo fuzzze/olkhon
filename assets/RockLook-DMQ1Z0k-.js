@@ -1,4 +1,4 @@
-import{A as e,ro as t,tr as n}from"./three.core-BF58tRDi.js";import{n as r}from"./Wetness-CS7e7Mel.js";import{O as i}from"./main-H7WuvOAw.js";import{a,i as o,n as s,r as c,t as l}from"./rockTex-BnRvWwyl.js";var u=`
+import{A as e,ro as t,tr as n}from"./three.core-BF58tRDi.js";import{nt as r}from"./Terrain-DNfZDRSS.js";import{O as i}from"./main-DYBHNGIp.js";import{a,c as o,l as s,n as c,o as l,r as u,s as d,t as f}from"./cliffTex-Boor9gnd.js";import{o as p,t as m}from"./SoftWorld-CsDlNum5.js";var h=`
 varying vec3 vRkW;
 varying vec3 vRkN;
 float rkH(vec3 p) { p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
@@ -162,7 +162,7 @@ vec3 rockBump(vec3 n) {
   gv -= dot(gv, n) * n;
   return normalize(n - gv * 0.1 * amp);
 }
-`;function d(r,i=58,a=.55,o=0){let s=r.attributes.position.array,c=r.attributes.normal?.array;if(r.index)return null;let l=r.attributes.position.count,u=new Float32Array(l*3),d=new t,f=new t,p=new t,m=new t;for(let e=0;e+2<l;e+=3){d.fromArray(s,e*3),f.fromArray(s,e*3+3),p.fromArray(s,e*3+6),m.subVectors(f,d).cross(p.sub(d));let t=m.length();m.normalize().multiplyScalar(t);for(let t=0;t<3;t++)m.toArray(u,(e+t)*3)}let h=e=>`${s[e*3].toFixed(3)},${s[e*3+1].toFixed(3)},${s[e*3+2].toFixed(3)}`,g=new Map;for(let e=0;e<l;e++){let t=h(e);(g.get(t)??g.set(t,[]).get(t)).push(e)}let _=Math.cos(n.degToRad(i)),v=new Float32Array(l*3),y=new t,b=new t,x=new t,S=new t;for(let e of g.values())for(let t of e){y.fromArray(u,t*3).normalize(),x.set(0,0,0);for(let t of e)b.fromArray(u,t*3),b.clone().normalize().dot(y)>=_&&x.add(b);x.normalize(),S.copy(c?b.fromArray(c,t*3):y),c&&(x.y+=S.y-y.y),S.lerp(x.normalize(),a),S.y+=o,S.normalize(),S.toArray(v,t*3)}return new e(v,3)}function f(r,i=25){let a=r.attributes.position.count,o=1e3,s=new Float32Array(a*3).fill(o),c=new Float32Array(a*3).fill(o);if(!r.index){let e=r.attributes.position.array,o=Math.floor(a/3),l=[],u=[],d=new t,f=new t,p=new t,m=t=>`${e[t*3].toFixed(3)},${e[t*3+1].toFixed(3)},${e[t*3+2].toFixed(3)}`,h=new Map;for(let n=0;n<o;n++){d.fromArray(e,n*9),f.fromArray(e,n*9+3),p.fromArray(e,n*9+6),l.push(new t().subVectors(f,d).cross(p.clone().sub(d)).normalize()),u.push(d.clone().add(f).add(p).divideScalar(3));let r=[m(n*3),m(n*3+1),m(n*3+2)];for(let e=0;e<3;e++){let t=[r[(e+1)%3],r[(e+2)%3]].sort().join(`|`);(h.get(t)??h.set(t,[]).get(t)).push([n,e])}}let g=Math.cos(n.degToRad(i)),_=new t;for(let t of h.values())if(t.length===2)for(let[n,r]of t){let[i]=t.find(([e])=>e!==n)??[];if(i===void 0||l[n].dot(l[i])>g)continue;let a=l[n].dot(_.subVectors(u[i],u[n]))<0;d.fromArray(e,(n*3+r)*3),f.fromArray(e,(n*3+(r+1)%3)*3),p.fromArray(e,(n*3+(r+2)%3)*3);let o=f.distanceTo(p);if(o<1e-6)continue;let m=f.clone().sub(d).cross(p.clone().sub(d)).length()/o,h=a?s:c;for(let e=0;e<3;e++)h[(n*3+e)*3+r]=e===r?m:0}}return{v:new e(s,3),c:new e(c,3)}}function p(e){if(e.userData.rockPatched)return;e.userData.rockPatched=!0;let t=e.onBeforeCompile,n=e.customProgramCacheKey?.()??``;e.onBeforeCompile=(n,i)=>{t?.call(e,n,i),n.vertexShader=n.vertexShader.replace(`#include <common>`,`#include <common>
+`;function g(r,i=58,a=.55,o=0){let s=r.attributes.position.array,c=r.attributes.normal?.array;if(r.index)return null;let l=r.attributes.position.count,u=new Float32Array(l*3),d=new t,f=new t,p=new t,m=new t;for(let e=0;e+2<l;e+=3){d.fromArray(s,e*3),f.fromArray(s,e*3+3),p.fromArray(s,e*3+6),m.subVectors(f,d).cross(p.sub(d));let t=m.length();m.normalize().multiplyScalar(t);for(let t=0;t<3;t++)m.toArray(u,(e+t)*3)}let h=e=>`${s[e*3].toFixed(3)},${s[e*3+1].toFixed(3)},${s[e*3+2].toFixed(3)}`,g=new Map;for(let e=0;e<l;e++){let t=h(e);(g.get(t)??g.set(t,[]).get(t)).push(e)}let _=Math.cos(n.degToRad(i)),v=new Float32Array(l*3),y=new t,b=new t,x=new t,S=new t;for(let e of g.values())for(let t of e){y.fromArray(u,t*3).normalize(),x.set(0,0,0);for(let t of e)b.fromArray(u,t*3),b.clone().normalize().dot(y)>=_&&x.add(b);x.normalize(),S.copy(c?b.fromArray(c,t*3):y),c&&(x.y+=S.y-y.y),S.lerp(x.normalize(),a),S.y+=o,S.normalize(),S.toArray(v,t*3)}return new e(v,3)}function _(r,i=25){let a=r.attributes.position.count,o=1e3,s=new Float32Array(a*3).fill(o),c=new Float32Array(a*3).fill(o);if(!r.index){let e=r.attributes.position.array,o=Math.floor(a/3),l=[],u=[],d=new t,f=new t,p=new t,m=t=>`${e[t*3].toFixed(3)},${e[t*3+1].toFixed(3)},${e[t*3+2].toFixed(3)}`,h=new Map;for(let n=0;n<o;n++){d.fromArray(e,n*9),f.fromArray(e,n*9+3),p.fromArray(e,n*9+6),l.push(new t().subVectors(f,d).cross(p.clone().sub(d)).normalize()),u.push(d.clone().add(f).add(p).divideScalar(3));let r=[m(n*3),m(n*3+1),m(n*3+2)];for(let e=0;e<3;e++){let t=[r[(e+1)%3],r[(e+2)%3]].sort().join(`|`);(h.get(t)??h.set(t,[]).get(t)).push([n,e])}}let g=Math.cos(n.degToRad(i)),_=new t;for(let t of h.values())if(t.length===2)for(let[n,r]of t){let[i]=t.find(([e])=>e!==n)??[];if(i===void 0||l[n].dot(l[i])>g)continue;let a=l[n].dot(_.subVectors(u[i],u[n]))<0;d.fromArray(e,(n*3+r)*3),f.fromArray(e,(n*3+(r+1)%3)*3),p.fromArray(e,(n*3+(r+2)%3)*3);let o=f.distanceTo(p);if(o<1e-6)continue;let m=f.clone().sub(d).cross(p.clone().sub(d)).length()/o,h=a?s:c;for(let e=0;e<3;e++)h[(n*3+e)*3+r]=e===r?m:0}}return{v:new e(s,3),c:new e(c,3)}}function v(e){if(e.userData.rockPatched)return;e.userData.rockPatched=!0;let t=e.onBeforeCompile,n=e.customProgramCacheKey?.()??``;e.onBeforeCompile=(n,i)=>{t?.call(e,n,i),n.vertexShader=n.vertexShader.replace(`#include <common>`,`#include <common>
 #ifdef ROCK_LOOK
 varying vec3 vRkW;
 varying vec3 vRkN;
@@ -192,17 +192,21 @@ varying float vRtG;
   vRkEC = rkEdgeC;
 }
 #ifdef ROCK_TEX
-${s}
+${l}
 #endif
 #endif`),n.fragmentShader=n.fragmentShader.replace(`#include <common>`,`#include <common>
 #ifdef ROCK_LOOK
-`+u+`
-#ifdef ROCK_TEX
-`+l+`
+`+h+`
+#if defined(ROCK_WALL)
+`+b+`
+#elif defined(ROCK_TEX)
+`+a+`
 #endif
 #endif`).replace(`#include <color_fragment>`,`#include <color_fragment>
 #ifdef ROCK_LOOK
-  #ifdef ROCK_TEX
+  #if defined(ROCK_WALL)
+  diffuseColor.rgb = wallColor(diffuseColor.rgb);
+  #elif defined(ROCK_TEX)
   diffuseColor.rgb = rockTexColor(diffuseColor.rgb);
   #else
   diffuseColor.rgb = rockColor(diffuseColor.rgb);
@@ -212,9 +216,36 @@ ${s}
   reflectedLight.indirectDiffuse *= 1.35; // теневая сторона валуна светлее
 #endif`).replace(`#include <normal_fragment_maps>`,`#include <normal_fragment_maps>
 #ifdef ROCK_LOOK
-  #ifdef ROCK_TEX
+  #if defined(ROCK_WALL)
+  normal = wallNormal(normal);
+  #elif defined(ROCK_TEX)
   normal = rockTexNormal(normal);
   #else
   normal = rockBump(normal);
   #endif
-#endif`),Object.assign(n.uniforms,c),r(n,.42,null,.8)},e.customProgramCacheKey=()=>n+`|rocklook`}var m=null,h=e=>e!==i&&(!e.userData.rockLike||!!e.userData.rockUnit);function g(e){let t=t=>{if(!t.isMesh||e.meshes.has(t)||!(t.material===i||t.material?.userData?.rockLike||t.isInstancedMesh&&t.parent?.userData.rocks))return;e.meshes.add(t);let n=t.geometry;if(!n.userData.rockNormal&&n.attributes.normal&&(n.userData.rockNormal=t.material===i||t.material.userData.rockLike?d(n,58,.55):d(n,80,.5,.3)),!n.attributes.rkEdgeV){let e=f(n);n.setAttribute(`rkEdgeV`,e.v),n.setAttribute(`rkEdgeC`,e.c)}e.texWanted&&!n.attributes.rkBevel&&h(t.material)&&n.setAttribute(`rkBevel`,o(n)),e.mats.add(t.material),e.on&&_(t,!0)};e.ctx.scene.traverse(t),e.ctx.details?.traverse(t)}function _(e,t){let n=e.geometry;t?n.userData.rockNormal&&n.attributes.normal!==n.userData.rockNormal&&(n.userData.rockPrev=n.attributes.normal,n.setAttribute(`normal`,n.userData.rockNormal)):n.userData.rockPrev&&n.attributes.normal===n.userData.rockNormal&&n.setAttribute(`normal`,n.userData.rockPrev)}function v(e,t){if(e.on!==t){e.on=t;for(let n of e.mats)p(n),t?(n.userData.rockFlat??=n.flatShading,n.flatShading=!1,n.defines={...n.defines??{},ROCK_LOOK:``},h(n)&&(n.defines.ROCK_BOULDER=``,e.tex?n.defines.ROCK_TEX=``:delete n.defines.ROCK_TEX)):(n.userData.rockFlat!==void 0&&(n.flatShading=n.userData.rockFlat,delete n.userData.rockFlat),n.defines&&(delete n.defines.ROCK_LOOK,delete n.defines.ROCK_BOULDER,delete n.defines.ROCK_TEX)),n.needsUpdate=!0;for(let n of e.meshes)_(n,t)}}function y(e,t){e.tex!==t&&(e.tex=t,e.on&&(e.on=!1,v(e,!0)))}async function b(e){let t=!!e.layers?.has(`rockTex`)&&!!e.water?.shore,n=t&&await a(e).then(()=>!0,e=>(console.warn(`текстуры камня не загрузились`,e),!1));m={ctx:e,meshes:new Set,mats:new Set,on:!1,scanT:0,tex:n,texWanted:t},g(m),v(m,e.quality?.()!==`low`),globalThis.__rockLook={state:w,tex:e=>m&&y(m,e),force:e=>{m&&(m.force=e,v(m,e??m.ctx.quality?.()!==`low`))}}}function x(e){if(!m)return;if((m.scanT-=e)<=0){m.scanT=4;let e=m.mats.size;g(m),m.on&&m.mats.size!==e&&(m.on=!1,v(m,!0))}let t=m.force??m.ctx.quality?.()!==`low`;t!==m.on&&v(m,t)}function S(){if(!m)return;let e=m.mats.size;g(m),m.on&&m.mats.size!==e&&(m.on=!1,v(m,!0))}function C(){m&&=(v(m,!1),null)}function w(){return m?{on:m.on,tex:m.tex,meshes:m.meshes.size,mats:m.mats.size}:null}export{f as edgeAttributes,b as rockLookEnter,C as rockLookExit,S as rockLookRescan,w as rockLookState,x as rockLookUpdate,d as softEdgeNormals};
+#endif`),Object.assign(n.uniforms,d,f,{uSoftNoise:p()}),r(n,.42,null,.8)},e.customProgramCacheKey=()=>n+`|rocklook`}var y=null,b=`
+varying vec3 vRtB;
+varying float vRtG;
+#define CLIFF_TEX
+#define CLIFF_SOLID
+${m}
+${c}
+vec3 wallColor(vec3 base) {
+  clPrep(vRkW);
+  #ifndef CLIFF_SKIN
+    float sand = smoothstep(0.30, 0.45, (base.r - base.b) / max(base.r, 0.01));
+    if (sand > 0.99) return softDetail(vRkW, base) * mix(0.72, 1.0, smoothstep(0.0, 0.5, vRkW.y));
+  #endif
+  vec3 c = cliffFace(vRkW, normalize(vRkN), base);
+  float n = sdN(vRkW.xz * 0.9 + vRkW.y * 0.7), foot = (1.0 - smoothstep(0.1, 1.0 + 1.4 * n, vRtG)) * smoothstep(1.0, 2.2, vRkW.y);
+  clGrad *= 1.0 - 0.6 * foot;
+  return mix(c, mix(vec3(0.235, 0.195, 0.120), vec3(0.215, 0.200, 0.095), n), foot * 0.75);
+}
+vec3 wallNormal(vec3 n) {
+  float dv = min(vRkEV.x, min(vRkEV.y, vRkEV.z)), w = 0.25 + 1.1 * sdN(vRkW.xz * 0.8 + vRkW.y * 0.9);
+  vec3 b = vRtB + vRkN * 0.01;
+  n = normalize(mix(n, normalize((viewMatrix * vec4(b, 0.0)).xyz), (1.0 - smoothstep(0.0, w, dv)) * 0.85));
+  n = normalize(n - viewMatrix[1].xyz * 0.14);
+  return cliffNormal(n);
+}
+`,x=e=>e!==i&&(!e.userData.rockLike||!!e.userData.rockUnit);function S(e){let t=t=>{if(!t.isMesh||e.meshes.has(t)||!(t.material===i||t.material?.userData?.rockLike||t.isInstancedMesh&&t.parent?.userData.rocks))return;e.meshes.add(t);let n=t.geometry;if(!n.userData.rockNormal&&n.attributes.normal&&(n.userData.rockNormal=t.material===i||t.material.userData.rockLike?g(n,58,.55):g(n,80,.5,.3)),!n.attributes.rkEdgeV){let e=_(n);n.setAttribute(`rkEdgeV`,e.v),n.setAttribute(`rkEdgeC`,e.c)}(x(t.material)?e.texWanted:e.wallWanted)&&!n.attributes.rkBevel&&n.setAttribute(`rkBevel`,o(n)),e.mats.add(t.material),e.on&&C(t,!0)};e.ctx.scene.traverse(t),e.ctx.details?.traverse(t)}function C(e,t){let n=e.geometry;t?n.userData.rockNormal&&n.attributes.normal!==n.userData.rockNormal&&(n.userData.rockPrev=n.attributes.normal,n.setAttribute(`normal`,n.userData.rockNormal)):n.userData.rockPrev&&n.attributes.normal===n.userData.rockNormal&&n.setAttribute(`normal`,n.userData.rockPrev)}function w(e,t){if(e.on!==t){e.on=t;for(let n of e.mats){if(v(n),t){if(n.userData.rockFlat??=n.flatShading,n.flatShading=!1,n.defines={...n.defines??{},ROCK_LOOK:``},x(n))n.defines.ROCK_BOULDER=``,e.tex?n.defines.ROCK_TEX=``:delete n.defines.ROCK_TEX;else if(e.tex&&e.wallWanted)n.defines.ROCK_TEX=n.defines.ROCK_WALL=``,n.userData.skinMap&&(n.defines.CLIFF_SKIN=``);else for(let e of[`ROCK_TEX`,`ROCK_WALL`,`CLIFF_SKIN`])delete n.defines[e]}else n.userData.rockFlat!==void 0&&(n.flatShading=n.userData.rockFlat,delete n.userData.rockFlat),n.defines&&(delete n.defines.ROCK_LOOK,delete n.defines.ROCK_BOULDER,delete n.defines.ROCK_TEX,delete n.defines.ROCK_WALL,delete n.defines.CLIFF_SKIN);n.needsUpdate=!0}for(let n of e.meshes)C(n,t)}}function T(e,t){e.tex!==t&&(e.tex=t,e.on&&(e.on=!1,w(e,!0)))}async function E(e){let t=!!e.layers?.has(`rockTex`)&&!!e.water?.shore,n=t&&await s(e).then(()=>!0,e=>(console.warn(`текстуры камня не загрузились`,e),!1)),r=n&&!!e.layers?.has(`cliffTex`)&&await u(e).then(()=>!0,()=>!1);y={ctx:e,meshes:new Set,mats:new Set,on:!1,scanT:0,tex:n,texWanted:t,wallWanted:r},S(y),w(y,e.quality?.()!==`low`),globalThis.__rockLook={state:A,tex:e=>y&&T(y,e),force:e=>{y&&(y.force=e,w(y,e??y.ctx.quality?.()!==`low`))}}}function D(e){if(!y)return;if((y.scanT-=e)<=0){y.scanT=4;let e=y.mats.size;S(y),y.on&&y.mats.size!==e&&(y.on=!1,w(y,!0))}let t=y.force??y.ctx.quality?.()!==`low`;t!==y.on&&w(y,t)}function O(){if(!y)return;let e=y.mats.size;S(y),y.on&&y.mats.size!==e&&(y.on=!1,w(y,!0))}function k(){y&&=(w(y,!1),null)}function A(){return y?{on:y.on,tex:y.tex,wall:y.wallWanted,meshes:y.meshes.size,mats:y.mats.size}:null}export{_ as edgeAttributes,E as rockLookEnter,k as rockLookExit,O as rockLookRescan,A as rockLookState,D as rockLookUpdate,g as softEdgeNormals};
