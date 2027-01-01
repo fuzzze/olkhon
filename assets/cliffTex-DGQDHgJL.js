@@ -348,7 +348,7 @@ vec3 rockTexNormal(vec3 n) {
   vec3 g = (viewMatrix * vec4(rtGrad, 0.0)).xyz;
   return normalize(n - (g - dot(g, n) * n) * 0.6);
 }
-`,ye=1.6,Q={uClWall:{value:null},uRtRelief:q.uRtRelief,uRtLife:q.uRtLife},be=(e,t)=>t.has(`cliffTex`)?$(e).catch(e=>console.warn(`текстуры обрывов не загрузились`,e)):null;async function $(e){let[t]=await Promise.all([Q.uClWall.value??J(`cliff`),X(e)]);Q.uClWall.value=t}var xe=`
+`,ye=1.6,Q={uClWall:{value:null},uClMarble:{value:new u(0,0,-1)},uRtRelief:q.uRtRelief,uRtLife:q.uRtLife},be=(e,t)=>t.has(`cliffTex`)?$(e).catch(e=>console.warn(`текстуры обрывов не загрузились`,e)):null;async function $(e){let[t]=await Promise.all([Q.uClWall.value??J(`cliff`),X(e)]);Q.uClWall.value=t}var xe=`
 #ifdef CLIFF_TEX
 #ifdef CLIFF_SOLID
   #define CL_A 15.0
@@ -362,6 +362,7 @@ vec3 rockTexNormal(vec3 n) {
 vec3 clDx, clDy;
 void clPrep(vec3 wp) { clDx = dFdx(wp); clDy = dFdy(wp); }
 uniform sampler2D uClWall, uRtRelief, uRtLife;
+uniform vec3 uClMarble;
 vec3 clGrad = vec3(0.0);
 void clSide(vec2 p, vec2 dx, vec2 dy, float k, float fine, inout vec2 g, inout vec2 wall, inout vec3 life, inout float tone) {
   vec3 a = textureGrad(uClWall, p / CL_A, dx / CL_A, dy / CL_A).rgb;
@@ -386,7 +387,9 @@ vec3 cliffFace(vec3 wp, vec3 nW, vec3 base) {
   if (nW.y >= 0.93 && clay <= 0.0) return base;
 #endif
   float d = length(wp - cameraPosition), fine = smoothstep(150.0, 30.0, d);
-  vec3 w = pow(abs(nW) * vec3(1.0, 0.84, 1.0) + 1e-3, vec3(6.0));
+  vec3 gN = cross(clDx, clDy);
+  gN *= inversesqrt(max(dot(gN, gN), 1e-20));
+  vec3 w = pow(vec3(mix(abs(nW.x), abs(gN.x), 0.65), abs(nW.y) * 0.80, mix(abs(nW.z), abs(gN.z), 0.65)) + 1e-3, vec3(6.0));
   w /= w.x + w.y + w.z;
   w = max(w - 0.14, 0.0);
   w /= w.x + w.y + w.z;
@@ -413,9 +416,11 @@ vec3 cliffFace(vec3 wp, vec3 nW, vec3 base) {
   vec3 stone = mix(vec3(0.215, 0.185, 0.150), vec3(0.42, 0.37, 0.31), clamp(0.28 + (wall.x - 0.5) * 0.9 + (wall.y - 0.5) * 0.6 + (big - 0.5) * 0.5, 0.0, 1.0));
   stone = mix(stone, stone * vec3(1.32, 1.04, 0.72), smoothstep(0.55, 0.82, big) * 0.7);
   stone = mix(stone, stone * vec3(0.84, 0.90, 0.84), smoothstep(0.60, 0.85, mid) * 0.6);
+  float marble = uClMarble.z > 0.0 ? smoothstep(1.0, 0.72, length(wp.xz - uClMarble.xy) / uClMarble.z + (big - 0.5) * 0.35) : 0.0;
+  stone = mix(stone, mix(vec3(0.46, 0.445, 0.415), vec3(0.74, 0.715, 0.665), clamp(0.45 + (wall.x - 0.5) * 0.7 + (wall.y - 0.5) * 0.5, 0.0, 1.0)), marble * 0.88);
   vec3 c = stone * (1.0 + tone * 1.9);
   float sun = smoothstep(0.1, 0.8, dot(nW, vec3(0.16, 0.55, 0.82)));
-  c *= mix(vec3(1.0), vec3(0.70, 0.60, 0.50), sun * smoothstep(0.50, 0.72, out_ + (mid - 0.5) * 0.3) * 0.7);
+  c *= mix(vec3(1.0), vec3(0.70, 0.60, 0.50), (1.0 - 0.75 * marble) * sun * smoothstep(0.50, 0.72, out_ + (mid - 0.5) * 0.3) * 0.7);
   float run = sdN(vec2(dot(wp.xz, vec2(0.62, -0.57)) * 0.55, wp.y * 0.045 + 7.0)) * 0.7 + sdN(vec2(dot(wp.xz, vec2(0.57, 0.62)) * 0.9, wp.y * 0.07)) * 0.3;
   c *= mix(vec3(1.0), vec3(0.52, 0.51, 0.52), smoothstep(0.56, 0.74, run) * smoothstep(0.80, 0.62, nW.y) * 0.75);
   c *= mix(mix(0.48, 0.26, calm), 1.12, smoothstep(0.12, 0.72, wall.x)) * mix(0.62, 1.08, smoothstep(0.2, 0.7, wall.y));
@@ -425,6 +430,11 @@ vec3 cliffFace(vec3 wp, vec3 nW, vec3 base) {
   c = mix(c, vec3(0.37, 0.385, 0.305) * (0.8 + tone), crust * 0.55);
   float rust = smoothstep(0.62, 0.80, sdN(wp.xz * 0.11 + wp.y * 0.16 + 31.0) * 0.75 + life.g * 0.45) * open;
   c = mix(c, vec3(0.40, 0.185, 0.060) * (0.75 + 0.5 * wall.x), rust * (0.08 + 0.47 * shoreK));
+  if (marble > 0.0) {
+    float rl = sdN(wp.xz * 0.085 + wp.y * vec2(0.05, 0.11) + 63.0) * 0.6 + sdN(wp.xz * 0.31 + wp.y * vec2(0.27, 0.19)) * 0.25 + life.g * 0.3;
+    rl += 0.20 * smoothstep(0.1, 0.8, -nW.z) + 0.10 * smoothstep(0.35, 0.8, nW.y) + 0.10 * smoothstep(4.5, 1.5, wp.y) - 0.06;
+    c = mix(c, mix(vec3(0.47, 0.215, 0.085), vec3(0.30, 0.135, 0.070), smoothstep(0.4, 0.7, mid)) * (0.7 + 0.6 * wall.x + tone), smoothstep(0.62, 0.84, rl) * marble * 0.78);
+  }
   float shelf = (1.0 - smoothstep(0.25, 0.5, out_)) * smoothstep(0.45, 0.75, nW.y);
   float moss = smoothstep(0.55, 0.75, life.b * 0.5 + mid * 0.35 + 0.30 * shelf + 0.18 * smoothstep(0.0, 0.7, -nW.z));
   c = mix(c, mix(vec3(0.095, 0.105, 0.030), vec3(0.235, 0.225, 0.080), life.b), moss * 0.75 * (1.0 - shoreK * 0.6));
