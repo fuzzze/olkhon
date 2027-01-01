@@ -389,7 +389,7 @@ vec3 cliffFace(vec3 wp, vec3 nW, vec3 base) {
   float d = length(wp - cameraPosition), fine = smoothstep(150.0, 30.0, d);
   vec3 gN = cross(clDx, clDy);
   gN *= inversesqrt(max(dot(gN, gN), 1e-20));
-  vec3 w = pow(vec3(mix(abs(nW.x), abs(gN.x), 0.65), abs(nW.y) * 0.80, mix(abs(nW.z), abs(gN.z), 0.65)) + 1e-3, vec3(6.0));
+  vec3 w = pow(vec3(mix(abs(nW.x), abs(gN.x), 0.65), abs(nW.y) * (1.06 - 0.26 * smoothstep(0.15, 0.6, abs(abs(nW.x) - abs(nW.z)) / max(abs(nW.x) + abs(nW.z), 0.01))), mix(abs(nW.z), abs(gN.z), 0.65)) + 1e-3, vec3(6.0));
   w /= w.x + w.y + w.z;
   w = max(w - 0.14, 0.0);
   w /= w.x + w.y + w.z;
@@ -457,6 +457,13 @@ vec3 cliffFace(vec3 wp, vec3 nW, vec3 base) {
   #else
     c *= 0.5 + 0.5 * clamp(lumB / 0.5, 0.7, 1.3);
   #endif
+#endif
+#ifdef CLIFF_SOLID
+  if (rose > 0.0) {
+    float turf = smoothstep(0.50, 0.66, sdN(wp.xz * 0.34 + 5.0) * 0.55 + mid * 0.25 + (1.0 - out_) * 0.25 + 0.05) * smoothstep(0.80, 0.94, nW.y) * smoothstep(5.0, 9.0, wp.y) * rose;
+    c = mix(c, mix(vec3(0.20, 0.165, 0.055), vec3(0.135, 0.155, 0.045), sdN(wp.xz * 0.8)) * (0.85 + tone), turf * 0.9);
+    G *= 1.0 - 0.7 * turf;
+  }
 #endif
   clGrad = G * mix(0.22 * near, mix(0.45, 1.0, calm), rock);
   return mix(base, max(c, 0.0), rock);
