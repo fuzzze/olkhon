@@ -1,0 +1,1 @@
+var e=Object.freeze({base:0,sandbox:1,soft:2,white:3,globe:4,winter:5,opus:6,newyear:7}),t=t=>Object.keys(e).find(n=>e[n]===t)??null;export{t as n,e as t};

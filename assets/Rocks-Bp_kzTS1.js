@@ -1,0 +1,1 @@
+import{lr as e,ro as t}from"./three.core-BF58tRDi.js";new t,new t,new t,new t;var n=new e({vertexColors:!0});export{n as t};
