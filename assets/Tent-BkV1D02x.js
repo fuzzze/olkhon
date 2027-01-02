@@ -1,4 +1,4 @@
-import{O as e,Qt as t,Wr as n,an as r,ar as i,in as a,j as o,jr as s,lr as c,no as l,qt as u,ro as d,tr as f}from"./three.core-BF58tRDi.js";import{i as p,n as m}from"./config-DU8RbQzb.js";import{B as h,H as g,R as _,U as v,V as y,W as b,z as x}from"./Terrain-IUnBn_VU.js";import{n as S}from"./Lasers-CGdBmBcE.js";import{a as C}from"./SoftWorld-B96n30K-.js";var w=11,T=46,E={r:.95,h:2.7,y0:-.12},D=`
+import{O as e,Qt as t,Wr as n,an as r,ar as i,in as a,j as o,jr as s,lr as c,no as l,qt as u,ro as d,tr as f}from"./three.core-BF58tRDi.js";import{i as p,n as m}from"./config-DU8RbQzb.js";import{B as h,H as g,R as _,U as v,V as y,W as b,z as x}from"./Terrain-IUnBn_VU.js";import{n as S}from"./Lasers-DZLLKF3M.js";import{a as C}from"./SoftWorld-ykgJVfRI.js";var w=11,T=46,E={r:.95,h:2.7,y0:-.12},D=`
   uniform sampler2D uNoise;
   float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return textureLod(uNoise, (i + f + 0.5) / 256.0, 0.0).r; }
   float n3(vec3 p) { float z = floor(p.z), f = p.z - z; f = f * f * (3.0 - 2.0 * f);

@@ -459,8 +459,9 @@ vec3 cliffFace(vec3 wp, vec3 nW, vec3 base) {
   #endif
 #endif
 #ifdef CLIFF_SOLID
-  if (rose > 0.0) {
-    float turf = smoothstep(0.50, 0.66, sdN(wp.xz * 0.34 + 5.0) * 0.55 + mid * 0.25 + (1.0 - out_) * 0.25 + 0.05) * smoothstep(0.80, 0.94, nW.y) * smoothstep(5.0, 9.0, wp.y) * rose;
+  float grassy = max(rose, marble * 0.85);
+  if (grassy > 0.0) {
+    float turf = smoothstep(0.50, 0.66, sdN(wp.xz * 0.34 + 5.0) * 0.55 + mid * 0.25 + (1.0 - out_) * 0.25 + 0.05) * smoothstep(0.80, 0.94, nW.y) * smoothstep(5.0, 9.0, wp.y) * grassy;
     c = mix(c, mix(vec3(0.20, 0.165, 0.055), vec3(0.135, 0.155, 0.045), sdN(wp.xz * 0.8)) * (0.85 + tone), turf * 0.9);
     G *= 1.0 - 0.7 * turf;
   }

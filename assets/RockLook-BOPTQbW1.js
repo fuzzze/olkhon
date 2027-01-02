@@ -1,4 +1,4 @@
-import{A as e,ro as t,tr as n}from"./three.core-BF58tRDi.js";import{rt as r}from"./Terrain-IUnBn_VU.js";import{t as i}from"./Rocks-Bp_kzTS1.js";import{a,c as o,l as s,n as c,o as l,r as u,s as d,t as f}from"./cliffTex-3tUlglvr.js";import{a as p,t as m}from"./SoftWorld-B96n30K-.js";var h=`
+import{A as e,ro as t,tr as n}from"./three.core-BF58tRDi.js";import{rt as r}from"./Terrain-IUnBn_VU.js";import{t as i}from"./Rocks-Bp_kzTS1.js";import{a,c as o,l as s,n as c,o as l,r as u,s as d,t as f}from"./cliffTex-OYU0-cin.js";import{a as p,t as m}from"./SoftWorld-ykgJVfRI.js";var h=`
 varying vec3 vRkW;
 varying vec3 vRkN;
 float rkH(vec3 p) { p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
