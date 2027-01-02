@@ -1,0 +1,1 @@
+var e={cat_meow_1:{g:`fauna`},cat_meow_2:{g:`fauna`},cat_meow_3:{g:`fauna`},cat_meow_4:{g:`fauna`},cat_meow_5:{g:`fauna`}};export{e as t};

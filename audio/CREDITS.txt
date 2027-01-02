@@ -91,3 +91,7 @@ AllKhon — звуки: источники и лицензии
 Зима (w_*.mp3): лёд Байкала, вьюга, шины, коньки — синтез, tools/audio/winter.py (CC0).
    Шаги по снегу — записи: Ryding, freesound.org/people/Ryding/sounds/94337 (CC0; нарезка из Minetest Game)  →  w_snow_1…5, w_deep_1…5
    Kenney — Impact Sounds (kenney.nl), CC0  →  w_deep_1…5
+
+Кошка (cat_meow_*.mp3): freesound.org, CC0, отрывки из набора ESC-50 (github.com/karolpiczak/ESC-50) —
+   tuberatanka, sounds/110010 → cat_meow_1, sounds/110011 → cat_meow_2; philsapphire, sounds/256452 → cat_meow_3;
+   peridactyloptrix, sounds/214759 → cat_meow_4, cat_meow_5
